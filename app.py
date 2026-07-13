@@ -1,8 +1,6 @@
 from flask import Flask, render_template, redirect
-from flask_sqlalchemy import SQLAlchemy, session
 from config import Config
-
-db = SQLAlchemy()
+from extensions import db
 
 def create_app():
 
@@ -14,6 +12,10 @@ def create_app():
 
     from routes.chat_routes import chat_bp
     app.register_blueprint(chat_bp)
+
+    with app.app_context():
+        from models.user import User
+        from models.scheme import Scheme
 
     # Start with Register page
     @app.route("/")
@@ -30,7 +32,7 @@ def create_app():
 
     @app.route("/dashboard")
     def dashboard():
-     return render_template("index.html")
+        return render_template("index.html")
 
     @app.route("/history")
     def history():

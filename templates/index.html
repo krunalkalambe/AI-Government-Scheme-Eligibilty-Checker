@@ -410,18 +410,15 @@ footer{
 
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 
-<script> if(localStorage.getItem("loggedIn")!=="true"){window.location.href="/login";}</script>
-
-
-<button onclick="logoutUser()" class="btn btn-danger">
-    Logout
-</button>
-
 <script>
-function logoutUser(){
-    localStorage.removeItem("loggedIn");
-    window.location.href="/login";
-}
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "/login";
+    }
+
+    function logoutUser() {
+        localStorage.removeItem("loggedIn");
+        window.location.href = "/login";
+    }
 </script>
 
 </body>
