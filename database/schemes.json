@@ -1,0 +1,19 @@
+[
+  {
+    "name": "PM Yasasvi Scholarship",
+    "income_limit": 250000,
+    "student": true,
+    "category": "General"
+  },
+  {
+    "name": "National Scholarship Portal",
+    "income_limit": 300000,
+    "student": true,
+    "category": "All"
+  },
+  {
+    "name": "Mukhyamantri Yuva Swavalamban Yojana",
+    "state": "Gujarat",
+    "student": true
+  }
+]
